@@ -7,6 +7,16 @@
 <link rel="icon" href="ikon-192.png">
 <link rel="apple-touch-icon" href="ikon-180.png">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Everyday Turkish phrases for life in Türkiye, with English meaning, easy pronunciation and natural audio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Everyday Turkish">
+<meta property="og:description" content="Everyday Turkish phrases for life in Türkiye, with English meaning, easy pronunciation and natural audio.">
+<meta property="og:url" content="https://dilprogramlari.github.io/everyday-turkish/">
+<meta property="og:image" content="https://dilprogramlari.github.io/everyday-turkish/ikon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
 <title>Everyday Turkish</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#1d6f6a">
@@ -139,6 +149,16 @@ main{padding-block:16px 40px}
 .ist-rapor{white-space:pre-wrap;font-family:inherit;background:var(--bg);border:1px solid var(--cizgi);border-radius:8px;padding:10px 12px;margin:0 0 12px}
 .seviye{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--ana-acik);color:var(--ana);vertical-align:middle;letter-spacing:.03em}
 .hedef{margin:8px 0 0;color:var(--soluk);max-width:65ch}
+.ekler{margin:12px 0 0;border:1px solid var(--ana);border-radius:12px;background:var(--ana-acik);max-width:560px}
+.ekler summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--ana);list-style-position:inside}
+.ekler[open] summary{border-bottom:1px solid var(--ana)}
+.ek-satir{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:9px 14px;border-bottom:1px solid var(--ana-acik)}
+.ek-satir+.ek-satir{border-top:1px dashed var(--ana)}
+.ek-ad{font-weight:600}
+.ek-dug{display:flex;flex-wrap:wrap;gap:8px}
+.ek-not{margin:0;padding:8px 14px 11px;font-size:14px;color:var(--soluk)}
+.ek{display:inline-flex;align-items:center;border:1px solid var(--ana);color:var(--ana);background:var(--kart,transparent);border-radius:10px;padding:6px 12px;text-decoration:none;font-weight:600;font-size:15px}
+.ek:hover,.ek:focus-visible{background:var(--ana);color:var(--ana-metin)}
 .tekrar-kart{display:block;width:100%;text-align:left;margin:0 0 14px;padding:14px 16px;border:2px solid var(--ana);background:var(--ana-acik);border-radius:14px;font-size:17px}
 .kipler{justify-content:center}
 .kipler button.aktif{background:var(--ana);color:var(--ana-metin);border-color:var(--ana)}
@@ -186,7 +206,7 @@ main{padding-block:16px 40px}
 
 <script src="veri.js"></script>
 <script>
-const DIL = {"ad": "Turkish", "kod": "tr-TR", "a": "Ahmet", "b": "Zeynep", "site": "https://dilprogramlari.github.io/everyday-turkish/", "waMetni": "Everyday Turkish: ready-to-use Turkish phrases, dialogues and patterns for daily life in Türkiye, with English meaning, easy pronunciation and audio. Free, opens on your phone:", "tarih": "2026-11-19", "yon": "ltr", "sesOnbellek": "turkce-ses", "onek": "turkce", "tasima": {"00026577618d": "f26a5a000ef1", "5065e58b71d9": "1a7cef3c5a4f", "a3cd954169d5": "6d628f117820", "5a437b345a3c": "cc999c1f65e6"}, "yenilikler": ["🔁 Spaced review: a 'Phrases due for review today' button on the home screen; phrases you know come back after longer gaps.", "🎧 New practice modes: Listen and choose, Word quiz; take a 💡 hint while speaking.", "📶 Every topic now shows its level (A1/A2) and goal.", "Aa button for bigger text; a simpler menu on phones.", "✔️ Phrases and pronunciation corrected after an expert review.", "⚡ Updates now download only changed audio; offline setup resumes where it stopped."]};
+const DIL = {"ad": "Turkish", "kod": "tr-TR", "a": "Ahmet", "b": "Zeynep", "site": "https://dilprogramlari.github.io/everyday-turkish/", "waMetni": "Everyday Turkish: ready-to-use Turkish phrases, dialogues and patterns for daily life in Türkiye, with English meaning, easy pronunciation and audio. Free, opens on your phone:", "tarih": "2026-12-03", "yon": "ltr", "sesOnbellek": "turkce-ses", "onek": "turkce", "tasima": {"00026577618d": "f26a5a000ef1", "5065e58b71d9": "1a7cef3c5a4f", "a3cd954169d5": "6d628f117820", "5a437b345a3c": "cc999c1f65e6"}, "yenilikler": ["🔁 Spaced review: a 'Phrases due for review today' button on the home screen; phrases you know come back after longer gaps.", "🎧 New practice modes: Listen and choose, Word quiz; take a 💡 hint while speaking.", "📶 Every topic now shows its level (A1/A2) and goal.", "Aa button for bigger text; a simpler menu on phones.", "✔️ Phrases and pronunciation corrected after an expert review.", "⚡ Updates now download only changed audio; offline setup resumes where it stopped."]};
 const V = window.VERI || [];
 window.SES = window.SES || {};
 const $ = s => document.querySelector(s);
@@ -461,6 +481,7 @@ function katSayfa(id, sekme){
     <button class="geri" data-git="">← Topics</button>
     <div class="baslik"><span class="ik">${k.ikon}</span><div><h2>${esc(k.ad)}${k.seviye?` <span class="seviye">${esc(k.seviye)}</span>`:''}</h2><div class="tr">${esc(k.aciklama)}</div></div></div>
     ${k.hedef?`<p class="hedef">🎯 ${esc(k.hedef)}</p>`:''}
+    ${(k.ekler||[]).length?eklerHTML(k):''}
     <div class="sekmeler" role="tablist">
       ${[...(k.ogren?[['ogren','📘 Learn','-ogren']]:[]),['cumleler','💬 Phrases',''],['kelimeler','📖 Words','-kelimeler'],...(k.diyalog?[['diyalog','🗨️ Dialogue','-diyalog']]:[]),['pratik','🎯 Practise','-pratik']].map(([s,a,ek])=>
         `<button role="tab" aria-selected="${s===sekme}" class="${s===sekme?'aktif':''}" data-git="${id}${ek}">${a}</button>`).join('')}
@@ -532,6 +553,15 @@ function ilerlemeSayfa(){
     document.getElementById('sifirlaEvet').addEventListener('click', ()=>{ IST={gun:{},kat:{},d:{}}; kaydet('ist',IST); bildim=new Set(); kaydet('bildim',[]); ilerlemeSayfa(); });
     document.getElementById('sifirlaVazgec').addEventListener('click', ()=>{ document.getElementById('sifirlaOnay').innerHTML=''; });
   });
+}
+
+// ---------- Konuya ekli dosyalar (ör. yazdırılacak kart): katlanır tek satır ----------
+function eklerHTML(k){
+  const gruplar=[]; k.ekler.forEach(e=>{ const g=e.grup||''; let x=gruplar.find(y=>y.ad===g); if(!x) gruplar.push(x={ad:g,l:[]}); x.l.push(e); });
+  const bag = e=>`<a class="ek" href="${esc(e.dosya)}" target="_blank" rel="noopener">${esc(e.ad)}</a>`;
+  return `<details class="ekler"><summary>${esc(k.ekler_baslik||'📎 Ekler')}</summary>
+    ${gruplar.map(g=>`<div class="ek-satir">${g.ad?`<span class="ek-ad">${esc(g.ad)}</span>`:''}<span class="ek-dug">${g.l.map(bag).join('')}</span></div>`).join('')}
+    ${k.ekler_not?`<p class="ek-not">${esc(k.ekler_not)}</p>`:''}</details>`;
 }
 
 // ---------- Öğren: kalıplar ve dil notları ----------
