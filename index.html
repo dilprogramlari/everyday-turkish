@@ -49,7 +49,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 #menuBtn{display:none}
 #olcekBtn{font-weight:700;min-width:48px}
 html{--olcek:1}
-main,header .ust,.imza,#duyuru{zoom:var(--olcek)}
+main,header .ust,.imza,.iletisim-alt,#duyuru{zoom:var(--olcek)}
 .ust h1{font-size:20px;margin:0;flex:1;min-width:200px;cursor:pointer;font-weight:700}
 .ust h1 span{color:var(--ana)}
 input[type=search]{flex:1;min-width:160px;max-width:320px;padding:9px 12px;border:1px solid var(--cizgi);border-radius:10px;background:var(--kart);color:var(--metin);font:inherit;font-size:16px}
@@ -182,6 +182,12 @@ main{padding-block:16px 40px}
 /* Hazırlayanın imzası: kanat; Ş ve O kanatların içinde, zemin renginde (sayfa sonunda, küçük ve sessiz) */
 .imza{display:flex;justify-content:center;padding:28px 0 calc(24px + env(safe-area-inset-bottom,0px));opacity:.9}
 .imza svg{width:76px;height:auto;color:var(--ana)}
+/* Bize Yazın: Paylaş sayfasında kart + sayfa sonunda küçük bağlantı (form yeni sekmede açılır) */
+.dugme-bag{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--ana)}
+.dugme-bag:hover{filter:brightness(1.08)}
+.iletisim-alt{text-align:center;margin:28px 0 0;font-size:14px}
+.iletisim-alt a{color:var(--ana)}
+.iletisim-alt + .imza{padding-top:10px}
 </style>
 
 </head>
@@ -202,11 +208,12 @@ main{padding-block:16px 40px}
   </div>
 </header>
 <main class="sar" id="icerik"></main>
+<p class="iletisim-alt"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfvKSF_3BPjl9GD53b_r2r-2ev2j4dHrffUJSgVmyTH647tZw/viewform" target="_blank" rel="noopener">✉️ Contact us</a></p>
 <footer class="imza"><svg viewBox="4 25 102 32" role="img" aria-label="imza"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M8 40 C24 30 40 30 52 42 L55 38 L58 42 C70 30 86 30 102 40"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".7" d="M52 42 L55 52 L58 42"/></svg></footer>
 
 <script src="veri.js"></script>
 <script>
-const DIL = {"ad": "Turkish", "kod": "tr-TR", "a": "Ahmet", "b": "Zeynep", "site": "https://dilprogramlari.github.io/everyday-turkish/", "waMetni": "Everyday Turkish: ready-to-use Turkish phrases, dialogues and patterns for daily life in Türkiye, with English meaning, easy pronunciation and audio. Free, opens on your phone:", "tarih": "2026-12-03", "yon": "ltr", "sesOnbellek": "turkce-ses", "onek": "turkce", "tasima": {"00026577618d": "f26a5a000ef1", "5065e58b71d9": "1a7cef3c5a4f", "a3cd954169d5": "6d628f117820", "5a437b345a3c": "cc999c1f65e6"}, "yenilikler": ["🔁 Spaced review: a 'Phrases due for review today' button on the home screen; phrases you know come back after longer gaps.", "🎧 New practice modes: Listen and choose, Word quiz; take a 💡 hint while speaking.", "📶 Every topic now shows its level (A1/A2) and goal.", "Aa button for bigger text; a simpler menu on phones.", "✔️ Phrases and pronunciation corrected after an expert review.", "⚡ Updates now download only changed audio; offline setup resumes where it stopped."]};
+const DIL = {"ad": "Turkish", "kod": "tr-TR", "a": "Ahmet", "b": "Zeynep", "site": "https://dilprogramlari.github.io/everyday-turkish/", "waMetni": "Everyday Turkish: ready-to-use Turkish phrases, dialogues and patterns for daily life in Türkiye, with English meaning, easy pronunciation and audio. Free, opens on your phone:", "iletisim": "https://docs.google.com/forms/d/e/1FAIpQLSfvKSF_3BPjl9GD53b_r2r-2ev2j4dHrffUJSgVmyTH647tZw/viewform", "tarih": "2026-12-07", "yon": "ltr", "sesOnbellek": "turkce-ses", "onek": "turkce", "tasima": {"00026577618d": "f26a5a000ef1", "5065e58b71d9": "1a7cef3c5a4f", "a3cd954169d5": "6d628f117820", "5a437b345a3c": "cc999c1f65e6"}, "yenilikler": ["🔁 Spaced review: a 'Phrases due for review today' button on the home screen; phrases you know come back after longer gaps.", "🎧 New practice modes: Listen and choose, Word quiz; take a 💡 hint while speaking.", "📶 Every topic now shows its level (A1/A2) and goal.", "Aa button for bigger text; a simpler menu on phones.", "✔️ Phrases and pronunciation corrected after an expert review.", "⚡ Updates now download only changed audio; offline setup resumes where it stopped."]};
 const V = window.VERI || [];
 window.SES = window.SES || {};
 const $ = s => document.querySelector(s);
@@ -377,6 +384,11 @@ function paylasSayfa(){
       <p class="tr" id="cevrimdisiDurum" aria-live="polite" style="margin-bottom:0">${cevrimdisiMetin()}</p>
       <p style="margin:12px 0 0"><span class="tr">Version: ${tarihYaz(DIL.tarih)}</span><br>
       <button id="guncelBtn" style="margin-top:6px">🔄 Check for updates</button> <span id="guncelDurum" class="tr" aria-live="polite"></span></p>
+    </div>
+    <div class="kutu" id="bizeYazin"><h3>✉️ Contact us</h3>
+      <p>Found a mistake or have a suggestion? Write to us. If you’d like a reply, you can leave your e-mail address.</p>
+      <a class="btn-ana dugme-bag" href="${DIL.iletisim}" target="_blank" rel="noopener">✉️ Contact us</a>
+      <p class="tr" style="margin:8px 0 0">The form opens in a new tab (needs an internet connection).</p>
     </div>`;
   document.getElementById('guncelBtn').addEventListener('click', guncelDenetle);
   const yb=document.getElementById('yukleBtn'); if(yb) yb.addEventListener('click', async ()=>{ kurulumOlayi.prompt(); try{ await kurulumOlayi.userChoice; }catch(e){} kurulumOlayi=null; paylasSayfa(); });
